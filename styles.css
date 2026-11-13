@@ -641,3 +641,12 @@ html[data-theme="noon"] .aiisc-brand img {
   }
 
 }
+
+.writing-title .ext {
+  color: var(--theme-muted);
+}
+
+.row:hover .ext,
+.row:focus-visible .ext {
+  color: var(--theme-on-accent-muted);
+}
