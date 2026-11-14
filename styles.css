@@ -511,7 +511,7 @@ html[data-theme="noon"] .aiisc-brand img {
 
 .butterfly {
   --butterfly-size: 42px;
-  --butterfly-sheet: url("assets/source/butterfly-yellow-flap.png");
+  --butterfly-sheet: url("assets/source/butterfly-yellow-flap.webp");
   --butterfly-flap-duration: 620ms;
   position: absolute;
   top: 0;
@@ -526,12 +526,12 @@ html[data-theme="noon"] .aiisc-brand img {
 
 .butterfly-blue {
   --butterfly-size: 40px;
-  --butterfly-sheet: url("assets/source/butterfly-blue-flap.png");
+  --butterfly-sheet: url("assets/source/butterfly-blue-flap.webp");
   --butterfly-flap-duration: 680ms;
 }
 
 .butterfly-coral {
-  --butterfly-sheet: url("assets/source/butterfly-coral-flap.png");
+  --butterfly-sheet: url("assets/source/butterfly-coral-flap.webp");
   --butterfly-flap-duration: 650ms;
 }
 
