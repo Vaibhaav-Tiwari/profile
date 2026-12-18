@@ -10,6 +10,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write # to delete the uploaded site artifact after deploying
 
 concurrency:
   group: pages
@@ -24,6 +25,24 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      # Unlisted pages live in a private repo and are copied in at build time,
+      # so they never appear in this public repo. Their address is a secret,
+      # which GitHub masks in the logs.
+      - name: Checkout unlisted pages
+        uses: actions/checkout@v4
+        with:
+          repository: Vaibhaav-Tiwari/ira-teardown
+          ssh-key: ${{ secrets.IRA_DEPLOY_KEY }}
+          path: _unlisted
+          persist-credentials: false
+      - name: Add unlisted pages
+        env:
+          SLUG: ${{ secrets.IRA_SLUG }}
+        run: |
+          test -n "$SLUG"
+          mkdir -p writing
+          cp -R _unlisted/post "writing/$SLUG"
+          rm -rf _unlisted
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
@@ -33,3 +52,13 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      # Artifacts of a public repo can be downloaded by anyone signed in,
+      # so remove this one once it has been deployed.
+      - name: Delete site artifact
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in $(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq '.artifacts[].id'); do
+            gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id"
+          done
