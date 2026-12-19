@@ -265,3 +265,20 @@ async function animateButterfly(butterfly, index) {
 if (!reducedMotion.matches) {
   butterflies.forEach((butterfly, index) => animateButterfly(butterfly, index));
 }
+
+// Section tabs: the nav links set the URL hash (#work, #projects, #experiments, #writings);
+// the matching panel is shown through html[data-tab].
+const tabNames = ["work", "projects", "experiments", "writings"];
+function showTabFromHash() {
+  const tab = location.hash.slice(1);
+  document.documentElement.setAttribute("data-tab", tabNames.includes(tab) ? tab : "work");
+  document.querySelectorAll(".site-nav a").forEach((link) => {
+    if (link.dataset.tab === document.documentElement.getAttribute("data-tab")) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+}
+window.addEventListener("hashchange", showTabFromHash);
+showTabFromHash();
